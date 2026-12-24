@@ -16,3 +16,33 @@ stages:
       hash: md5
       md5: c9e825f4641cd3bec0ba01a0c2d67755
       size: 9
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: data/validated.flag
+      hash: md5
+      md5: c9e825f4641cd3bec0ba01a0c2d67755
+      size: 9
+    - path: src/preprocessing.py
+      hash: md5
+      md5: f7938bf369edff36f33277031cea0900
+      size: 1327
+    - path: src/train.py
+      hash: md5
+      md5: da829960ced02f3668a74a82cb0184f6
+      size: 3226
+    params:
+      params.yaml:
+        train:
+          n_trials: 20
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 9eec01a5bd3e74fae20695cb23c1b293
+      size: 119
